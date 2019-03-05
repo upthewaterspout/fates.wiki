@@ -19,3 +19,21 @@ On the master branch, run the following command:
 ```
 ./gradlew publish -Psigning.password=`lpass show --notes gpgkeyring` -PossrhUsername=`lpass show --username sonatype.org` -PossrhPassword=`lpass show --password sonatype.org`
 ```
+
+# Publishing a release
+
+Create a release branch
+```
+git checkout -b release/0.1.0
+```
+
+Remove the -SNAPSHOT from the version in build.gradle
+
+Publish to the maven staging repository
+```
+./gradlew publish -Psigning.password=`lpass show --notes gpgkeyring` -PossrhUsername=`lpass show --username sonatype.org` -PossrhPassword=`lpass show --password sonatype.org`
+```
+
+Follow the instructions on releasing the staging repository here:
+https://central.sonatype.org/pages/releasing-the-deployment.html
+tl;dr - find the fates repository, close it, and release it.
