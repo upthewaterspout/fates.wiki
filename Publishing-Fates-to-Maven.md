@@ -37,3 +37,11 @@ Publish to the maven staging repository
 Follow the instructions on releasing the staging repository here:
 https://central.sonatype.org/pages/releasing-the-deployment.html
 tl;dr - find the fates repository, close it, and release it.
+
+Tag the release
+```
+git tag rel/0.1.0
+git push origin rel/0.1.0
+```
+
+Switch back to master
