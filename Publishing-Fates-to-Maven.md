@@ -29,6 +29,11 @@ git checkout -b release/0.1.0
 
 Remove the -SNAPSHOT from the version in build.gradle
 
+Make sure it builds
+```
+./gradlew clean build
+```
+
 Publish to the maven staging repository
 ```
 ./gradlew publish -Psigning.password=`lpass show --notes gpgkeyring` -PossrhUsername=`lpass show --username sonatype.org` -PossrhPassword=`lpass show --password sonatype.org`
@@ -45,3 +50,14 @@ git push origin rel/0.1.0
 ```
 
 Switch back to master
+```
+git checkout master
+```
+
+Merge in the release branch
+```
+git merge release/0.1.0
+git branch -d release/0.1.0
+```
+
+Roll the version in build gradle to 0.2.0-SNAPSHOT
